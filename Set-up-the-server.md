@@ -28,8 +28,9 @@ https://www.microsoft.com/net/download/linux-package-manager/debian9/sdk-2.1.103
 
 do  `git clone https://github.com/fo-am/MongooseDatabaseDotNet.git` in `/usr/local/src/DataReceiver/`
 
-in folder `/usr/local/src/DataReceiver/MongooseDatabaseDotNet/code/DataReceiver`
 #### build the project for deployment
+In folder `/usr/local/src/DataReceiver/MongooseDatabaseDotNet/code/DataReceiver`
+
 `dotnet restore`  
 `sudo dotnet publish -c Release --force -o "../deploy"`  
 
