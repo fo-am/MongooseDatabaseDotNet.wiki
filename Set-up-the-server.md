@@ -1,29 +1,29 @@
 #### Install rabbit
-update erlang
+update erlang  
 https://www.erlang-solutions.com/resources/download.html
 
-Install rabbit
+Install rabbit  
 https://www.digitalocean.com/community/tutorials/how-to-install-and-manage-rabbitmq
 
-curl http://www.rabbitmq.com/rabbitmq-signing-key-public.asc | sudo apt-key add -
+`curl http://www.rabbitmq.com/rabbitmq-signing-key-public.asc | sudo apt-key add -`
 
 `sudo apt-get install rabbitmq-server`
 
 ##### Install management stuff
 https://www.rabbitmq.com/management.html
 
-Create users
-user: mongoosedata
+Create users  
+user: mongoosedata  
 pwd: See Aidan!
 
-user: mogooseAdmin
+user: mogooseAdmin  
 pwd: See Aidan
 
 #### Install dotnet
-install git  
+install git   
 `sudo apt-get install git`
 
-Install dotnet
+Install dotnet  
 https://www.microsoft.com/net/download/linux-package-manager/debian9/sdk-2.1.103
 
 do  `git clone https://github.com/fo-am/MongooseDatabaseDotNet.git` in `/usr/local/src/DataReceiver/`
