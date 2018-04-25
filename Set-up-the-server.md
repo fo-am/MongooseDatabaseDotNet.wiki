@@ -29,15 +29,15 @@ https://www.microsoft.com/net/download/linux-package-manager/debian9/sdk-2.1.103
 do  `git clone https://github.com/fo-am/MongooseDatabaseDotNet.git` in `/usr/local/src/DataReceiver/`
 
 in folder `/usr/local/src/DataReceiver/MongooseDatabaseDotNet/code/DataReceiver`
-
-`dotnet restore`
+#### build the project for deployment
+`dotnet restore`  
 `sudo dotnet publish -c Release --force -o "../deploy"`  
 
 copy the deploy folder to the bin directory
  `cp -R deploy /usr/local/bin/DataReceiver`
 
 
-install supervisor
+#### Install supervisor to monitor the running of the program.
 https://www.digitalocean.com/community/tutorials/how-to-install-and-manage-supervisor-on-ubuntu-and-debian-vps
 
 `apt-get install supervisor`
@@ -55,14 +55,13 @@ stdout_logfile=/var/log/DataReceiver.out.log
 ```
 
 start supervisor
-`sudo service supervisor start`  
+`sudo service supervisor start`    
 `sudo supervisorctl reread`  
 
-check server is running
+check server is running  
 `sudo supervisorctl`  
 
-I had to `ps -A | grep dotnet` to find a process that was blocking mine and
-`sudo kill -P <pid>` it.
+I had to `ps -A | grep dotnet` to find a process that was blocking mine and `sudo kill -P <pid>` it.
 
 
 `tail /var/log/DataReceiver.out.log`  
@@ -72,7 +71,7 @@ and
 to see the logs, or look in the `/usr/local/bin/DataReceiver/` for daily logs
 
 #### Backup Database
-Follow this guide 
+Follow this guide   
 https://pranavprakash.net/2017/05/16/automated-postgresql-backups/
 
 Created file in `/home/aidan/bin/pgbackup.sh`  
