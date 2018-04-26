@@ -82,8 +82,7 @@ Created file in `/home/aidan/bin/pgbackup.sh`
 # PostgreSQL Backup
 00 00 * * * /home/aidan/bin/pgbackup.sh
 ```
-
-
-
 create `.pgpass` in `/home/aidan` and set `chmod 600 .pgpass`
+
+backup location `/var/backup/postgres/`
 
