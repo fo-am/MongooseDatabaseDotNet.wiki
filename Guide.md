@@ -1,6 +1,4 @@
 ### Physical setup
-picture of the bits that make up the system
-
 Mongoose > tablets > pi > database(1)>data pipe>rabbitMq(internet)> data receiver> new database.
 ![](https://github.com/fo-am/MongooseDatabaseDotNet/blob/master/wiki/images/overview.png)
 ### Layout of the new database
@@ -151,17 +149,4 @@ WeightMeasure
 "pup association"  
 "Radiocollar records"  
 "UltrasoundView"  
-"WeightView"  
-
-
-* log issues in github 
-* https://github.com/fo-am/MongooseDatabaseDotNet
-
-
-
-
-
-
-
-
-
+"WeightView"
