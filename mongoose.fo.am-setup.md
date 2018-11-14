@@ -1,16 +1,16 @@
-sudo apt-get update
-sudo apt-get upgrade
-
+sudo apt-get update    
+sudo apt-get upgrade    
+ 
 # Install rabbitmq
 
 https://www.rabbitmq.com/install-debian.html#bintray-apt-repo-erlang
 
-echo "deb https://dl.bintray.com/rabbitmq/debian stretch main erlang" | sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list
-sudo apt-get install apt-transport-https
-sudo apt-get install dirmngr
+echo "deb https://dl.bintray.com/rabbitmq/debian stretch main erlang" | sudo tee /etc/apt/sources.list.d/bintray.rabbitmq.list      
+sudo apt-get install apt-transport-https     
+sudo apt-get install dirmngr     
 
 apt-key adv --keyserver "hkps.pool.sks-keyservers.net" --recv-keys "0x6B73A36E6026DFCA"
-sudo apt-get update
+sudo apt-get update    
 
 sudo apt-get install rabbitmq-server
 
@@ -207,4 +207,12 @@ mongoose-2000/dotnet/datapipe
 
 Ensure `appsettings.json` has the correct settings.
 
-# install my app
+# Turn off the system
+1st turn off rabbitmq
+
+`service rabbitmq-server stop`
+
+2nd turn off my app 
+
+`supervisorctl stop DataReceiver`
+
