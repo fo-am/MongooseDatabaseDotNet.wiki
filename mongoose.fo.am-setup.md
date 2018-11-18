@@ -73,7 +73,8 @@ WHERE pg_stat_activity.datname = 'Foam_auto';
 
 Follow this guide
 `https://pranavprakash.net/2017/05/16/automated-postgresql-backups/`
-
+backup location
+`/var/backups/postgres`
 # install .net
 
 https://www.microsoft.com/net/download/linux-package-manager/debian9/sdk-current
