@@ -149,8 +149,8 @@ https://dba.stackexchange.com/questions/185782/how-to-allow-user-access-to-non-o
 `GRANT fullaccess TO "MongooseData";`
 
 `GRANT CONNECT ON DATABASE "Foam_auto" TO fullaccess;`    
-`GRANT USAGE ON SCHEMA mongoose TO fullaccess;    
-`GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA mongoose TO fullaccess;   
+`GRANT USAGE ON SCHEMA mongoose TO fullaccess;`
+`GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA mongoose TO fullaccess;`
 `GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO fullaccess;`    
 
 
@@ -166,8 +166,8 @@ https://dba.stackexchange.com/questions/185782/how-to-allow-user-access-to-non-o
 `GRANT fullaccess TO "MongooseData";`
 
 `GRANT CONNECT ON DATABASE "Foam_auto" TO fullaccess;`    
-`GRANT USAGE ON SCHEMA mongoose TO fullaccess;    
-`GRANT SELECT, ON ALL TABLES IN SCHEMA mongoose TO fullaccess;   
+`GRANT USAGE ON SCHEMA mongoose TO fullaccess;`
+`GRANT SELECT, ON ALL TABLES IN SCHEMA mongoose TO fullaccess;`
 `GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO fullaccess;`    
 
 # Update DataReceiver
