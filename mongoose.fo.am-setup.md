@@ -144,41 +144,33 @@ Create Role MongooseData with secure password.
 To give the user permissions
 https://dba.stackexchange.com/questions/185782/how-to-allow-user-access-to-non-owned-objects-in-postgres
 
-`Revoke all on database "Foam_auto" from public`
+> `Revoke all on database "Foam_auto" from public`    
+> `REVOKE ALL ON SCHEMA mongoose FROM PUBLIC;`    
+> `CREATE ROLE fullaccess;`    
+> `GRANT fullaccess TO "MongooseData";`    
 
-`REVOKE ALL ON SCHEMA mongoose FROM PUBLIC;`
-
-`CREATE ROLE fullaccess;`
-
-`GRANT fullaccess TO "MongooseData";`
-
-
-
-`GRANT CONNECT ON DATABASE "Foam_auto" TO fullaccess;`
-
-`GRANT USAGE ON SCHEMA mongoose TO fullaccess;`
-
-`GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA mongoose TO fullaccess;`
-
-`GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO fullaccess;`
+> `GRANT CONNECT ON DATABASE "Foam_auto" TO fullaccess;`    
+> `GRANT USAGE ON SCHEMA mongoose TO fullaccess;`    
+> `GRANT SELECT, UPDATE, INSERT, DELETE ON ALL TABLES IN SCHEMA mongoose TO fullaccess;`    
+> `GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO fullaccess;`    
 
  
 
 # Create a read only roll, and a user to allow reading of data.
 Create Role MongooseDataReader
-
+ 
 To give the user permissions
 https://dba.stackexchange.com/questions/185782/how-to-allow-user-access-to-non-owned-objects-in-postgres
 
-`Revoke all on database "Foam_auto" from public`
-`REVOKE ALL ON SCHEMA mongoose FROM PUBLIC;`  
-`CREATE ROLE fullaccess;`
-`GRANT fullaccess TO "MongooseData";`
+> `Revoke all on database "Foam_auto" from public`    
+> `REVOKE ALL ON SCHEMA mongoose FROM PUBLIC;`  
+> `CREATE ROLE readonlyaccess;`    
+> `GRANT readonlyaccess TO "MongooseDataReader";`    
 
-`GRANT CONNECT ON DATABASE "Foam_auto" TO fullaccess;`    
-`GRANT USAGE ON SCHEMA mongoose TO fullaccess;`
-`GRANT SELECT, ON ALL TABLES IN SCHEMA mongoose TO fullaccess;`
-`GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO fullaccess;`    
+> `GRANT CONNECT ON DATABASE "Foam_auto" TO readonlyaccess;`    
+> `GRANT USAGE ON SCHEMA mongoose TO readonlyaccess;`    
+> `GRANT SELECT, ON ALL TABLES IN SCHEMA mongoose TO readonlyaccess;`    
+> `GRANT USAGE ON ALL SEQUENCES IN SCHEMA mongoose TO readonlyaccess;`    
 
 # Update DataReceiver
 
