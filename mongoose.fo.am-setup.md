@@ -53,8 +53,11 @@ Install postgis
 `sudo apt-get install postgresql-9.6-postgis-2.4 postgresql-9.6-postgis-2.4-scripts`
 
 Install the database
+
 dropdb -h mongoose.fo.am -p 5432 -U aidan Foam_auto
+
 createdb -h mongoose.fo.am -p 5432 -U aidan -T template0 Foam_auto
+
 psql -h mongoose.fo.am -p 5432 -U aidan Foam_auto < Foam_auto.sql
 
 # If the database won't drop
