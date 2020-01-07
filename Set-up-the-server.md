@@ -1,6 +1,6 @@
 #### Initial setup and security
 
-Prevent password vulnerabilities by restricting logins to only with ssh key pairs:
+Prevent password vulnerabilities by restricting logins to only via ssh key pairs:
 
 - Create users on the server with `adduser username` 
 - Add users to sudo: `usermod -aG sudo username`
