@@ -95,17 +95,51 @@ to see the logs, or look in the `/usr/local/bin/DataReceiver/` for daily logs
 
 
 #### Backup Database
-Follow this guide   
-https://pranavprakash.net/2017/05/16/automated-postgresql-backups/
 
-Created file in `/home/aidan/bin/pgbackup.sh`  
-`crontab- e`  
+In order to create backups with pg_dump it's easiest to run backups as the "postgres" user. First install the email software we need: msmtp (successor to ssmtp) and mutt. Create a gmail account with which to send the email from - we need to change the security settings on the gmail account to "allow access to less secure apps".
 
-```txt
-# PostgreSQL Backup
-00 00 * * * /home/aidan/bin/pgbackup.sh
-```
-create `.pgpass` in `/home/aidan` and set `chmod 600 .pgpass`
+As the postgres user, add a `.msmtprc` config file to the home directory and add the mail details:
 
-backup location `/var/backup/postgres/`
+    #Gmail account
+    defaults
+    #change the location of the log file to any desired location.
+    logfile ~/msmtp.log
+    account gmail
+    auth on
+    host smtp.gmail.com
+    from <email@email.com>
+    auth on
+    tls on
+    tls_trust_file /etc/ssl/certs/ca-certificates.crt
+    user <email@email.com>
+    password <password goes here>
+    port 587
+    #set gmail as your default mail server.
+    account default : gmail
 
+We need to use mutt to actually send the email, which also needs a config script, called `.muttrc' with similar details:
+
+    set sendmail=”/usr/bin/msmtp”
+    set use_from=yes
+    set realname=”From name”
+    set from= "email@email.com"
+    set envelope_from=yes
+    set smtp_pass="password"
+    set smtp_url = "smtps://email@email.com@smtp.gmail.com:465/"
+
+Create an empty file for the body of the email (`touch body.txt`) and test sending email via:
+
+`mutt -s "testing..." - destination@email.com < body.txt`
+
+Now we can create a shell script to run the backup, called `db_backup.sh`:
+
+    pg_dump Foam_auto > /tmp/mongoose.psql
+    gzip -f /tmp/mongoose.psql 
+    mutt -s "Mongoose Backup" -a /tmp/mongoose.psql.gz -- destination1@email.com < body.txt
+    mutt -s "Mongoose Backup" -a /tmp/mongoose.psql.gz -- destingation2@email.com < body.txt
+
+Run this at midnight via `crontab -e` 
+
+    0 0 * * *  /var/lib/postgresql/db_backup.sh
+
+It's a good idea to test this by running it every minute to start with (* * * * *)
