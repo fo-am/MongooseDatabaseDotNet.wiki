@@ -1,3 +1,24 @@
+#### Initial setup and security
+
+Prevent password vulnerabilities by restricting logins to only with ssh key pairs:
+
+- Create users on the server with `adduser username` 
+- Add users to sudo: `usermod -aG sudo username`
+- Create keys on local machine using `ssh-keygen`
+- Copy id_rsa.pub to the user's .ssh directory on the server and rename (or append) it to a file called `authorized_keys`
+- Make sure all the ownership of these files is correct (matches the user, not root)
+
+It should be possible for the user to login without a password (other than the one needed locally to unlock their private key). Make sure this works before the next step!!
+
+Remove normal password login from `/etc/ssh/sshd_config` by changing or adding these lines:
+
+    ChallengeResponseAuthentication no
+    PasswordAuthentication no
+    UsePAM no
+    PermitRootLogin no
+
+Run `sudo systemctl reload ssh` and test (on another terminal!) that you can still log in ok. Check that root@... doesn't work too.
+
 #### Install rabbit
 update erlang  
 https://www.erlang-solutions.com/resources/download.html
@@ -70,6 +91,8 @@ and
 `tail /var/log/DataReceiver.err.log`  
 
 to see the logs, or look in the `/usr/local/bin/DataReceiver/` for daily logs
+
+
 
 #### Backup Database
 Follow this guide   
